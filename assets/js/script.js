@@ -134,6 +134,7 @@ document.addEventListener("keydown", (event) => {
 const rsvpForm = document.querySelector("#rsvp-form");
 const guestCount = document.querySelector("#guest-count");
 const rsvpThankYou = document.querySelector("#rsvp-thank-you");
+const giftSection = document.querySelector(".gift-section");
 const giftCarousel = document.querySelector("#gift-carousel");
 
 if (giftCarousel) {
@@ -245,5 +246,9 @@ rsvpForm.addEventListener("submit", () => {
   rsvpForm.hidden = true;
   rsvpThankYou.hidden = false;
   rsvpThankYou.focus();
+  giftSection.scrollIntoView({
+    behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    block: "start",
+  });
 });
 

@@ -55,7 +55,7 @@ function startScrollReveals() {
   if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) return;
 
   const revealTargets = document.querySelectorAll(
-    ".welcome > *, .countdown-item, .story-image, .story-copy > *, .section-heading > *, .detail-card, .quote-band > *, .travel-copy > *, .travel-note, .travel-image, .rsvp-inner > *, #rsvp-form > .form-row, #rsvp-form > .button, .gift-section > *, .gift-slide:not([hidden]), .gift-carousel-controls, .gift-carousel-dots, .site-footer > *",
+    ".welcome > *, .countdown-item, .story-image, .story-copy > *, .section-heading > *, .detail-card, .quote-band > *, .travel-copy > *, .travel-note, .travel-image, .rsvp-inner > *, #rsvp-form > .form-row, #rsvp-form > .button, .gift-section > *, .gift-slide, .gift-carousel-controls, .gift-carousel-dots, .site-footer > *",
   );
 
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -134,6 +134,7 @@ document.addEventListener("keydown", (event) => {
 const rsvpForm = document.querySelector("#rsvp-form");
 const guestCount = document.querySelector("#guest-count");
 const rsvpThankYou = document.querySelector("#rsvp-thank-you");
+const giftSection = document.querySelector(".gift-section");
 const giftCarousel = document.querySelector("#gift-carousel");
 
 if (giftCarousel) {
@@ -245,5 +246,9 @@ rsvpForm.addEventListener("submit", () => {
   rsvpForm.hidden = true;
   rsvpThankYou.hidden = false;
   rsvpThankYou.focus();
+  giftSection.scrollIntoView({
+    behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    block: "start",
+  });
 });
 
