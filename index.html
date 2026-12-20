@@ -12,9 +12,9 @@
     <link id="theme-stylesheet" rel="stylesheet" href="assets/css/styles.css">
     <script>
       const themeAssets = {
-        one: { stylesheet: "assets/css/styles.theme_one.css", script: "assets/js/script.theme_one.js" },
-        two: { stylesheet: "assets/css/styles.theme_two.css", script: "assets/js/script.theme_two.js" },
-        three: { stylesheet: "assets/css/styles.theme_three.css", script: "assets/js/script.theme_three.js" },
+        one: { stylesheet: "assets/css/styles.theme_one.css", script: "assets/js/script.theme_one.js", responses: "responses.theme_one.html" },
+        two: { stylesheet: "assets/css/styles.theme_two.css", script: "assets/js/script.theme_two.js", responses: "responses.theme_two.html" },
+        three: { stylesheet: "assets/css/styles.theme_three.css", script: "assets/js/script.theme_three.js", responses: "responses.theme_three.html" },
       };
       const selectedTheme = new URLSearchParams(window.location.search).get("theme");
       const activeTheme = Object.prototype.hasOwnProperty.call(themeAssets, selectedTheme)
@@ -36,7 +36,7 @@
         <a href="#story">ကျွန်ုပ်တို့အကြောင်း</a>
         <a href="#details">မင်္ဂလာအစီအစဉ်</a>
         <a href="#travel">ခရီးလမ်းညွှန်</a>
-        <a href="responses.html">ပြန်ကြားချက်များ</a>
+        <a class="responses-link" href="responses.html">ပြန်ကြားချက်များ</a>
         <a class="nav-rsvp" href="#rsvp">ပြန်ကြားရန် <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -285,6 +285,7 @@
     </footer>
     <audio id="wedding-song" src="assets/audio/wedding%20song.mp3" preload="auto"></audio>
     <script>
+      if (activeTheme) document.querySelector(".responses-link").href = activeTheme.responses;
       const invitationScript = document.createElement("script");
       invitationScript.src = activeTheme ? activeTheme.script : "assets/js/script.js";
       document.body.appendChild(invitationScript);
