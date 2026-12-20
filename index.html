@@ -9,8 +9,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script src="assets/js/script.js" defer></script>
+    <link id="theme-stylesheet" rel="stylesheet" href="assets/css/styles.css">
+    <script>
+      const themeAssets = {
+        one: { stylesheet: "assets/css/styles.theme_one.css", script: "assets/js/script.theme_one.js" },
+        two: { stylesheet: "assets/css/styles.theme_two.css", script: "assets/js/script.theme_two.js" },
+        three: { stylesheet: "assets/css/styles.theme_three.css", script: "assets/js/script.theme_three.js" },
+      };
+      const selectedTheme = new URLSearchParams(window.location.search).get("theme");
+      const activeTheme = Object.prototype.hasOwnProperty.call(themeAssets, selectedTheme)
+        ? themeAssets[selectedTheme]
+        : null;
+      if (activeTheme) document.querySelector("#theme-stylesheet").href = activeTheme.stylesheet;
+    </script>
   </head>
   <body class="invitation-closed">
     <div class="floating-hearts" aria-hidden="true">
@@ -21,6 +32,7 @@
         <span></span><span></span>
       </button>
       <nav class="main-nav" id="main-nav" aria-label="အဓိကလမ်းညွှန်">
+        <a href="themes.html">Theme ရွေးချယ်ရန်</a>
         <a href="#story">ကျွန်ုပ်တို့အကြောင်း</a>
         <a href="#details">မင်္ဂလာအစီအစဉ်</a>
         <a href="#travel">ခရီးလမ်းညွှန်</a>
@@ -73,6 +85,7 @@
             <button class="envelope-seal" id="open-invitation" type="button" aria-label="တံဆိပ်ကို နှိပ်၍ ဖိတ်စာဖွင့်ရန်" aria-controls="home">❀</button>
           </div>
           <p class="envelope-hint" id="envelope-status" role="status" aria-live="polite">ဖိတ်စာဖွင့်ရန် အလယ်ရှိ တံဆိပ်ကို နှိပ်ပါ</p>
+          <a class="envelope-theme-link" href="themes.html">Theme ရွေးချယ်ရန်</a>
         </div>
       </section>
 
@@ -273,5 +286,10 @@
       </div>
     </footer>
     <audio id="wedding-song" src="assets/audio/wedding%20song.mp3" preload="auto"></audio>
+    <script>
+      const invitationScript = document.createElement("script");
+      invitationScript.src = activeTheme ? activeTheme.script : "assets/js/script.js";
+      document.body.appendChild(invitationScript);
+    </script>
   </body>
 </html>

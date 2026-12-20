@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf6">
+    <meta name="description" content="မင်္ဂလာဖိတ်စာအတွက် အရောင်အပြင်အဆင်ကို ရွေးချယ်ပါ။">
+    <title>အပြင်အဆင် ရွေးချယ်ရန် — မင်္ဂလာဖိတ်စာ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Noto Sans Myanmar", "Myanmar Text", sans-serif;
+        color: #293a30;
+        background: #fffaf6;
+      }
+      * { box-sizing: border-box; }
+      body { display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 32px 20px; }
+      main { width: min(100%, 900px); }
+      .eyebrow { margin: 0 0 8px; color: #426c4d; font-size: 13px; font-weight: 700; text-align: center; }
+      h1 { margin: 0; font-family: "Noto Serif Myanmar", "Myanmar Text", serif; font-size: clamp(28px, 5vw, 42px); font-weight: 500; text-align: center; }
+      .intro { margin: 12px auto 34px; color: #6b756d; font-size: 14px; text-align: center; }
+      .theme-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 16px; }
+      .theme-option { display: flex; min-height: 190px; flex-direction: column; justify-content: flex-end; padding: 22px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+      .theme-option:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(35, 44, 38, .12); }
+      .theme-option:focus-visible, .back-link:focus-visible { outline: 3px solid #426c4d; outline-offset: 4px; }
+      .swatch { height: 7px; margin-bottom: auto; background: linear-gradient(90deg, var(--accent), var(--highlight)); }
+      .theme-option strong { margin-top: 20px; font-family: "Noto Serif Myanmar", "Myanmar Text", serif; font-size: 20px; font-weight: 500; }
+      .theme-option span { margin-top: 5px; color: var(--muted); font-size: 12px; }
+      .default { --paper: #ffffff; --line: #eadbb5; --ink: #3f372a; --muted: #71695d; --accent: #a77a24; --highlight: #c9a34a; }
+      .one { --paper: #fffaf8; --line: #e8d6dc; --ink: #402b39; --muted: #75636f; --accent: #a34f68; --highlight: #c58a67; }
+      .two { --paper: #fffaf6; --line: #e7d8cd; --ink: #293a30; --muted: #6b756d; --accent: #426c4d; --highlight: #c88968; }
+      .three { --paper: #fbfcfe; --line: #d3deea; --ink: #1b2d42; --muted: #617286; --accent: #365f8c; --highlight: #9eb4ca; }
+      .back-link { display: block; width: fit-content; margin: 28px auto 0; color: #426c4d; font-size: 13px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">မောင်ရဲနိုင်ဦး ♥ မဟေမာန်ဆောင်း</p>
+      <h1>ဖိတ်စာအပြင်အဆင် ရွေးချယ်ရန်</h1>
+      <p class="intro">နှစ်သက်ရာအရောင်အပြင်အဆင်ကို ရွေးချယ်ပြီး ဖိတ်စာကို ကြည့်ရှုနိုင်ပါသည်။</p>
+      <nav class="theme-options" aria-label="ဖိတ်စာအပြင်အဆင်များ">
+        <a class="theme-option default" href="index.html">
+          <span class="swatch" aria-hidden="true"></span>
+          <strong>မူရင်းအပြင်အဆင်</strong>
+          <span>နူးညံ့သော ရွှေရောင်နှင့် အဖြူရောင်</span>
+        </a>
+        <a class="theme-option one" href="index.theme_one.html">
+          <span class="swatch" aria-hidden="true"></span>
+          <strong>Theme One</strong>
+          <span>ပန်းရောင်နှင့် နွေးထွေးသော အရောင်များ</span>
+        </a>
+        <a class="theme-option two" href="index.html?theme=two">
+          <span class="swatch" aria-hidden="true"></span>
+          <strong>Theme Two</strong>
+          <span>သဘာဝအစိမ်းရောင်နှင့် ခရင်မ်ရောင်</span>
+        </a>
+        <a class="theme-option three" href="index.html?theme=three">
+          <span class="swatch" aria-hidden="true"></span>
+          <strong>Theme Three</strong>
+          <span>အေးမြသော အပြာရောင်နှင့် ငွေရောင်</span>
+        </a>
+      </nav>
+      <a class="back-link" href="index.html">ဖိတ်စာသို့ ပြန်သွားရန်</a>
+    </main>
+  </body>
+</html>
