@@ -99,6 +99,7 @@ body.invitation-closed .site-footer { visibility: hidden; }
 main > .quote-band { min-height: 0; }
 .welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 105px; padding-bottom: 91px; text-align: center; }
 .welcome h2, .section-heading h2, .story-copy h2, .travel-copy h2, .rsvp h2 { margin: 0; font-family: var(--serif); font-size: clamp(32px, 4.6vw, 50px); font-weight: 400; line-height: 1.55; }
+.welcome h2 br { display: block; margin-bottom: 30px; }
 h2 em { color: var(--olive); font-weight: 400; font-style: normal; }
 .intro-copy { max-width: 555px; margin: 23px auto 40px; color: var(--ink-soft); font-size: 13px; }
 .countdown { display: flex; max-width: 420px; justify-content: space-between; margin: 0 auto; }

@@ -23,11 +23,11 @@
       h1 { margin: 0; font-family: "Noto Serif Myanmar", "Myanmar Text", serif; font-size: clamp(28px, 5vw, 42px); font-weight: 500; text-align: center; }
       .intro { margin: 12px auto 34px; color: #6b756d; font-size: 14px; text-align: center; }
       .theme-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 16px; }
-      .theme-option { display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+      .theme-option { display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
       .theme-option:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(35, 44, 38, .12); }
       .theme-option:focus-visible, .back-link:focus-visible { outline: 3px solid #426c4d; outline-offset: 4px; }
       .swatch { height: 7px; margin-bottom: auto; background: linear-gradient(90deg, var(--accent), var(--highlight)); }
-      .theme-option strong { margin-top: 20px; font-family: "Noto Serif Myanmar", "Myanmar Text", serif; font-size: 20px; font-weight: 500; }
+      .theme-option strong { margin-top: 12px; font-family: "Noto Serif Myanmar", "Myanmar Text", serif; font-size: 20px; font-weight: 500; }
       .theme-option span { margin-top: 5px; color: var(--muted); font-size: 12px; }
       .default { --paper: #ffffff; --line: #eadbb5; --ink: #3f372a; --muted: #71695d; --accent: #a77a24; --highlight: #c9a34a; }
       .one { --paper: #fffaf8; --line: #e8d6dc; --ink: #402b39; --muted: #75636f; --accent: #a34f68; --highlight: #c58a67; }
@@ -40,7 +40,7 @@
   <body>
     <main>
       <p class="eyebrow">မောင်ရဲနိုင်ဦး ♥ မဟေမာန်ဆောင်း</p>
-      <h1>ဖိတ်စာအပြင်အဆင် ရွေးချယ်ရန်</h1>
+      <h1>ဖိတ်စာအပြင်အဆင် <br>ရွေးချယ်ရန်</h1>
       <p class="intro">နှစ်သက်ရာအရောင်အပြင်အဆင်ကို ရွေးချယ်ပြီး ဖိတ်စာကို ကြည့်ရှုနိုင်ပါသည်။</p>
       <nav class="theme-options" aria-label="ဖိတ်စာအပြင်အဆင်များ">
         <a class="theme-option default" href="index.html">
